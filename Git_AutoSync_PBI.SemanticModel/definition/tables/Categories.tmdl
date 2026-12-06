@@ -1,0 +1,39 @@
+table Categories
+	lineageTag: 92df751c-dfb1-4ed1-9b3e-15b38e11b40c
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 31748a8e-7d9b-4534-acaf-42efd6297e91
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 90b0c153-2173-4676-a6f8-b5f4c9e8a8c2
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: ff838830-50ab-484f-9ba5-b753819a9944
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("https://services.odata.org/V4/northwind/northwind.svc/", null, [Implementation="2.0"]),
+				    Categories_table = Source{[Name="Categories",Signature="table"]}[Data]
+				in
+				    Categories_table
+
+	annotation PBI_ResultType = Table
+

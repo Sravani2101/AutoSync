@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Git_AutoSync_PBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a6b45ae9-a41c-4593-aab1-063e2be68f0d"
+  }
+}

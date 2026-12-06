@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9e0c01495599ba731d0d",
+  "position": {
+    "x": 87.874691457703747,
+    "y": 189.92272024729522,
+    "z": 0,
+    "height": 651.97351726683428,
+    "width": 847.56557244688452,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alphabetical_list_of_products"
+                    }
+                  },
+                  "Property": "ProductName"
+                }
+              },
+              "queryRef": "Alphabetical_list_of_products.ProductName",
+              "nativeQueryRef": "ProductName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alphabetical_list_of_products"
+                    }
+                  },
+                  "Property": "QuantityPerUnit"
+                }
+              },
+              "queryRef": "Alphabetical_list_of_products.QuantityPerUnit",
+              "nativeQueryRef": "QuantityPerUnit"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4d5932ddfcb9e1f87320",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Alphabetical_list_of_products"
+              }
+            },
+            "Property": "ProductName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e2383667dac0e4d7b697",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Alphabetical_list_of_products"
+              }
+            },
+            "Property": "QuantityPerUnit"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

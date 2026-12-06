@@ -1,0 +1,13 @@
+
+find_replace:
+  - find_value: "DEV_SQL_SERVER"
+    replace_value:
+      dev: "dev-sql-server.database.windows.net"
+      test: "test-sql-server.database.windows.net"
+      prod: "prod-sql-server.database.windows.net"
+
+  - find_value: "SalesDatabase_DEV"
+    replace_value:
+      dev: "SalesDatabase_DEV"
+      test: "SalesDatabase_TEST"
+      prod: "SalesDatabase_PROD"
