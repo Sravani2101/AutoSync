@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - dev
+      - test
+      - main
 
   workflow_dispatch:
 
@@ -13,29 +15,69 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy Power BI to DEV
-    runs-on: ubuntu-latest
+    name: Deploy Power BI Project
+    runs-on: windows-latest
+
+    environment:
+      name: ${{ github.ref_name == 'dev' && 'Development' || github.ref_name == 'test' && 'Testing' || 'Production' }}
 
     steps:
-      - name: Checkout GitHub Repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install Python Libraries
+      - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Deploy Power BI Project
+      - name: Select Workspace
+        id: target
+        shell: pwsh
+        run: |
+          $branch = "${{ github.ref_name }}"
+
+          switch ($branch) {
+            "dev" {
+              $workspace = "${{ vars.DEV_WORKSPACE_ID }}"
+              $environment = "dev"
+            }
+
+            "test" {
+              $workspace = "${{ vars.TEST_WORKSPACE_ID }}"
+              $environment = "test"
+            }
+
+            "main" {
+              $workspace = "${{ vars.PROD_WORKSPACE_ID }}"
+              $environment = "prod"
+            }
+          }
+
+          if (!$workspace) {
+            throw "Workspace ID is missing for branch $branch"
+          }
+
+          "workspace_id=$workspace" >> $env:GITHUB_OUTPUT
+          "target_environment=$environment" >> $env:GITHUB_OUTPUT
+
+      - name: Deploy PBIP Project
         env:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-          WORKSPACE_ID: ${{ vars.DEV_WORKSPACE_ID }}
-          ENVIRONMENT: dev
+          WORKSPACE_ID: ${{ steps.target.outputs.workspace_id }}
+          ENVIRONMENT: ${{ steps.target.outputs.target_environment }}
 
         run: python deploy.py
+
+      - name: Deployment Result
+        if: success()
+        run: |
+          echo "Deployment successful"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Workspace: ${{ steps.target.outputs.workspace_id }}"
